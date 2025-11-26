@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Country Guessing Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 350px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 16px;
+      margin-top: 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .back-link {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: #007bff;
+      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .back-link:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Country Guessing Game</h2>
+    <p>Guess the country I'm thinking of!</p>
+
+    <input id="guessInput" placeholder="Enter a country" />
+    <button onclick="checkGuess()">Guess</button>
+
+    <p id="message"></p>
+    <button onclick="newGame()">New Game</button>
+  </div>
+
+  <script>
+    const countries = [
+      { name: "United States", continent: "North America", flag: "https://flagcdn.com/us.svg" },
+      { name: "Canada", continent: "North America", flag: "https://flagcdn.com/ca.svg" },
+      { name: "Mexico", continent: "North America", flag: "https://flagcdn.com/mx.svg" },
+      { name: "Brazil", continent: "South America", flag: "https://flagcdn.com/br.svg" },
+      { name: "Argentina", continent: "South America", flag: "https://flagcdn.com/ar.svg" },
+      { name: "United Kingdom", continent: "Europe", flag: "https://flagcdn.com/gb.svg" },
+      { name: "France", continent: "Europe", flag: "https://flagcdn.com/fr.svg" },
+      { name: "Germany", continent: "Europe", flag: "https://flagcdn.com/de.svg" },
+      { name: "Italy", continent: "Europe", flag: "https://flagcdn.com/it.svg" },
+      { name: "Spain", continent: "Europe", flag: "https://flagcdn.com/es.svg" },
+      { name: "China", continent: "Asia", flag: "https://flagcdn.com/cn.svg" },
+      { name: "Japan", continent: "Asia", flag: "https://flagcdn.com/jp.svg" },
+      { name: "South Korea", continent: "Asia", flag: "https://flagcdn.com/kr.svg" },
+      { name: "India", continent: "Asia", flag: "https://flagcdn.com/in.svg" },
+      { name: "Australia", continent: "Oceania", flag: "https://flagcdn.com/au.svg" },
+      { name: "Egypt", continent: "Africa", flag: "https://flagcdn.com/eg.svg" },
+      { name: "South Africa", continent: "Africa", flag: "https://flagcdn.com/za.svg" },
+      { name: "Russia", continent: "Europe/Asia", flag: "https://flagcdn.com/ru.svg" },
+      { name: "Turkey", continent: "Europe/Asia", flag: "https://flagcdn.com/tr.svg" },
+      { name: "Saudi Arabia", continent: "Asia", flag: "https://flagcdn.com/sa.svg" }
+    ];
+
+    let selectedCountry = null;
+    let attempts = 0;
+
+    function newGame() {
+      selectedCountry = countries[Math.floor(Math.random() * countries.length)];
+      attempts = 0;
+      document.getElementById("message").textContent = "New game started! Make a guess.";
+      document.getElementById("guessInput").value = "";
+    }
+
+    function checkGuess() {
+      const guess = document.getElementById("guessInput").value.toLowerCase().trim();
+      if (!guess) return;
+
+      // Correct guess
+      if (guess === selectedCountry.name.toLowerCase()) {
+        document.getElementById("message").innerHTML =
+          "Correct! You guessed " + selectedCountry.name +
+          "!<br><img src='" + selectedCountry.flag +
+          "' style='width:100px; margin-top:10px;'>";
+        return;
+      }
+
+      // Wrong guess — hints
+      attempts++;
+
+      if (attempts === 1) {
+        document.getElementById("message").textContent =
+          "Incorrect. Hint: Starts with \"" + selectedCountry.name[0] + "\".";
+      }
+
+      else if (attempts === 2) {
+        const letters = selectedCountry.name.replace(/ /g, "").length;
+        document.getElementById("message").textContent =
+          "Still wrong. Hint: The name has " + letters + " letters.";
+      }
+
+      else if (attempts === 3) {
+        document.getElementById("message").innerHTML =
+          "Incorrect again. Hint: It's in " + selectedCountry.continent +
+          ".<br><img src='" + selectedCountry.flag +
+          "' style='width:100px; margin-top:10px;'>";
+      }
+
+      else {
+        document.getElementById("message").textContent = "Wrong again! Keep trying!";
+      }
+    }
+
+    newGame();
+  </script>
+
+  <a href="Aboutme.html" class="back-link">Back to about me page</a>
+</body>
+</html>
